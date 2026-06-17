@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>ELECTION PILOT | Mana Anna - Mana Netha Campaign</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{--primary:#1e4a6b;--accent:#e05a2a;--success:#10b981;--warning:#f59e0b;--gray:#f1f5f9;}
+    body{
+   font-family:'Inter',sans-serif;
+   background:#f0f2f5;
+   scroll-behavior:smooth;
+   overflow-x:hidden;
+}
+    .app-container{max-width:500px;margin:0 auto;background:white;min-height:100vh;box-shadow:0 0 20px rgba(0,0,0,0.05);position:relative;padding-bottom:70px;}
+    .app-header{background:var(--primary);color:white;padding:10px 16px;text-align:center;}
+    .app-header h1{font-size:18px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;}
+    .developer-badge{font-size:10px;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:30px;margin-top:5px;display:inline-block;}
+    .developer-badge i{font-size:10px;margin-right:3px;}
+    .lang-buttons{display:flex;justify-content:center;gap:12px;margin-top:8px;}
+    .lang-btn{background:rgba(255,255,255,0.2);border:none;padding:5px 16px;border-radius:30px;color:white;font-weight:500;cursor:pointer;}
+    .lang-btn.active{background:var(--accent);}
+    .page{display:none;padding:16px 14px 20px 14px;}
+    .page.active{display:block;}
+    .card{background:white;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.04);border:1px solid #eef2f6;}
+    .btn{background:var(--primary);color:white;border:none;padding:12px 18px;border-radius:40px;font-weight:600;width:100%;margin:6px 0;font-size:14px;cursor:pointer;}
+    .btn-accent{background:var(--accent);}
+    .btn-outline{background:white;border:1px solid var(--primary);color:var(--primary);}
+    .input-group{margin-bottom:12px;}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:16px;font-size:14px;font-family:inherit;}
+    .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0;}
+    .stat-card{background:var(--primary);color:white;padding:15px;border-radius:20px;text-align:center;}
+    .progress-bar{height:8px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:8px 0;}
+    .progress-fill{height:100%;background:var(--accent);width:0%;}
+    .candidate-photo{width:150px;height:150px;border-radius:24px;object-fit:cover;margin:0 auto 12px auto;display:block;border:4px solid white;box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #e2e8f0;z-index:100;max-width:500px;margin:0 auto;background:rgba(255,255,255,0.98);}
+    .nav-item{text-align:center;font-size:11px;color:#64748b;padding:4px 0;flex:1;cursor:pointer;}
+    .nav-item i{font-size:22px;display:block;margin-bottom:2px;}
+    .nav-item.active{color:var(--accent);font-weight:600;}
+    .whatsapp-float{position:fixed;bottom:70px;right:16px;background:#25D366;color:white;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:99;box-shadow:0 4px 12px rgba(0,0,0,0.25);text-decoration:none;border:2px solid white;}
+    .footer-text{text-align:center;font-size:9px;color:#94a3b8;padding:8px;}
+    h2{font-size:18px;margin-bottom:12px;}
+    h3{font-size:16px;margin-bottom:10px;}
+    .text-accent{color:var(--accent);font-weight:bold;}
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="app-header">
+    <h1>🗳️ ELECTION PILOT <span style="font-size:10px; font-weight:normal;">|</span> <span style="font-size:11px;">Developed by SVR Innovation</span></h1>
+    <div class="developer-badge"><i class="fas fa-phone-alt"></i> Cell:8500172644</div>
+    <p style="font-size:11px;opacity:0.9;margin-top:5px;" id="headerSub">Corporator Election Campaign</p>
+    <div class="lang-buttons">
+      <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+      <button type="button" class="lang-btn active" data-lang="en">English</button>
+    </div>
+  </div>
+
+  <!-- PAGE 1: HOME -->
+  <div id="page-home" class="page active">
+    <div class="card" style="text-align:center">
+      <img id="candidatePhoto" class="candidate-photo" src="WhatsApp-Image.jpeg" alt=" Ekkada Anna Photo Vuntundi">
+      <h2 id="candidateName">Mana Anna - Mana Netha</h2>
+      <p id="slogan" class="text-accent">"My Promise - Your Trust | Development First"</p>
+      <div style="display:flex;gap:10px;margin:12px 0;">
+        <a href="tel:+918500172644" class="btn" style="width:auto;flex:1"><i class="fas fa-phone"></i> <span id="callText">Call</span></a>
+        <a href="#" id="waLink" class="btn btn-accent" style="width:auto;flex:1"><i class="fab fa-whatsapp"></i> <span id="waText">WhatsApp</span></a>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-outline" style="flex:1" onclick="goToPage('page-volunteer')"><i class="fas fa-hands-helping"></i> <span id="volBtnText">Join Volunteer</span></button>
+        <button type="button" class="btn-outline" style="flex:1" onclick="goToPage('page-issue')"><i class="fas fa-exclamation-triangle"></i> <span id="issueBtnText">Report Issue</span></button>
+      </div>
+    </div>
+    <div class="card"><h3 id="promisesTitle">🎯 Key Promises</h3>
+      <ul style="margin-left:20px" id="promisesList"><li>✅ 24x7 Clean Water Supply</li><li>✅ Pothole-free Roads</li><li>✅ Door-to-door Garbage Collection</li><li>✅ Women Safety - CCTV Cameras</li></ul>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">🏘️ <span id="totalLabel">Total Houses</span><br><span id="totalHouses">0</span></div>
+      <div class="stat-card">✅ <span id="coveredLabel">Covered</span><br><span id="coveredHouses">0</span></div>
+      <div class="stat-card">🔄 <span id="followLabel">Follow-up</span><br><span id="followupCount">0</span></div>
+      <div class="stat-card">⚠️ <span id="issuesLabel">Issues</span><br><span id="issueCount">0</span></div>
+    </div>
+    <div class="card"><div class="progress-bar"><div class="progress-fill" id="coverageFill"></div></div><p id="coverageText">Campaign Progress: 0%</p></div>
+  </div>
+
+  <!-- PAGE 2: DOOR TO DOOR -->
+  <div id="page-doortodoor" class="page">
+    <div class="card"><h3 id="d2dTitle">🏠 House Visit Entry</h3>
+      <div class="input-group"><input id="houseNo" placeholder="House Number / Name"></div>
+      <div class="input-group"><input id="familyName" placeholder="Family Name"></div>
+      <div class="input-group"><input id="mobileD2D" placeholder="Mobile Number"></div>
+      <div class="input-group"><select id="visitStatus"><option value="Visited">✅ Visited</option><option value="Not Visited">⏳ Not Visited</option><option value="Follow-up">🔄 Follow-up Required</option></select></div>
+      <div class="input-group"><input id="volunteerNameD2D" placeholder="Volunteer Name"></div>
+ <button type="button" id="saveVisitBtn" class="btn">
+<i class="fas fa-save"></i> <span id="saveText">Save Visit</span>
+</button><i class="fas fa-save"></i> <span id="saveText">Save Visit</span></button>
+    </div>
+    <div id="visitsList"></div>
+    <button type="button" id="exportVisitsBtn" class="btn-outline" style="margin-top:8px;"><i class="fas fa-download"></i> <span id="exportText">Export CSV</span></button>
+  </div>
+
+  <!-- PAGE 3: ISSUES -->
+  <div id="page-issue" class="page">
+    <div class="card"><h3 id="issueFormTitle">⚠️ Public Issue Registration</h3>
+      <div class="input-group"><input id="issuePersonName" placeholder="Your Name"></div>
+      <div class="input-group"><input id="issuePersonMobile" placeholder="Mobile Number"></div>
+      <div class="input-group"><input id="issueArea" placeholder="Colony / Ward"></div>
+      <div class="input-group"><select id="issueCategory">
+        <option value="Roads">Roads</option><option value="Drainage">Drainage</option><option value="Water Supply">Water Supply</option>
+        <option value="Street Lights">Street Lights</option><option value="Garbage">Garbage</option><option value="Parks">Parks</option><option value="Others">Others</option>
+      </select></div>
+      <div class="input-group"><textarea id="issueDesc" rows="2" placeholder="Issue Description"></textarea></div>
+      <button type="button" id="saveIssueBtn" class="btn"><span id="submitIssueText">Submit Issue</span></button>
+    </div>
+    <div id="issuesList"></div>
+  </div>
+
+  <!-- PAGE 4: VOLUNTEERS -->
+  <div id="page-volunteer" class="page">
+    <div class="card"><h3 id="volRegTitle">🤝 Volunteer Registration</h3>
+      <div class="input-group"><input id="volNameReg" placeholder="Full Name"></div>
+      <div class="input-group"><input id="volMobileReg" placeholder="Mobile Number"></div>
+      <div class="input-group"><input id="volAreaReg" placeholder="Area / Booth"></div>
+      <button type="button" id="addVolunteerRegBtn" class="btn"><span id="joinVolText">Join as Volunteer</span></button>
+    </div>
+    <div id="volunteersList"></div>
+    <div class="card"><h3 id="dailyReportTitle">📋 Daily Activity Report</h3>
+      <div class="input-group"><input id="dailyVolName" placeholder="Your Name"></div>
+      <div class="input-group"><input id="housesVisitedDaily" type="number" placeholder="How many houses visited today?"></div>
+      <div class="input-group"><textarea id="dailyNotes" rows="2" placeholder="Special notes / issues collected"></textarea></div>
+      <button type="button" id="submitDailyReportBtn" class="btn-accent"><span id="submitReportText">Submit Report</span></button>
+    </div>
+    <div id="dailyReportsList"></div>
+  </div>
+
+  <!-- PAGE 5: BOOTH & REPORT -->
+  <div id="page-booth" class="page">
+    <div class="card"><h3 id="boothTitle">🗳️ Booth Management</h3>
+      <div class="input-group"><input id="boothNum" placeholder="Booth Number"></div>
+      <div class="input-group"><input id="boothAreaName" placeholder="Booth Area"></div>
+      <div class="input-group"><input id="totalVotersBooth" type="number" placeholder="Total Voters"></div>
+      <button type="button" id="addBoothBtn" class="btn"><span id="addBoothText">Add Booth</span></button>
+    </div>
+    <div id="boothsList"></div>
+    <div class="card"><h3 id="topVolTitle">🏆 Top Volunteers</h3><div id="topVolunteers"></div></div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" data-page="page-home"><i class="fas fa-home"></i><span id="navHome">Home</span></div>
+    <div class="nav-item" data-page="page-doortodoor"><i class="fas fa-door-open"></i><span id="navD2D">Door to Door</span></div>
+    <div class="nav-item" data-page="page-issue"><i class="fas fa-exclamation-triangle"></i><span id="navIssues">Issues</span></div>
+    <div class="nav-item" data-page="page-volunteer"><i class="fas fa-users"></i><span id="navVol">Volunteers</span></div>
+    <div class="nav-item" data-page="page-booth"><i class="fas fa-chart-line"></i><span id="navBooth">Booth/Report</span></div>
+  </div>
+  <div class="footer-text">📢 Campaign Team - Data Auto Saved Locally</div>
+</div>
+
+<a href="#" id="whatsappFloatBtn" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // ======================= DATA =======================
+  let appData = {
+    visits: [],
+    issues: [],
+    volunteers: [],
+    dailyReports: [],
+    booths: [],
+    config: { 
+      candidateNameTe: "మన అన్న- మన నాయకుడు", 
+      candidateNameEn: "Mana Anna - Mana Leader", 
+      sloganTe: '"నా హామీ - మీ నమ్మకం | అభివృద్ధి మొదట"', 
+      sloganEn: '"My Promise - Your Trust | Development First"', 
+      whatsapp: "+918500172644", 
+      photo: "WhatsApp-Image.jpeg" 
+    }
+  };
+
+  // ======================= COMPLETE SEPARATE TRANSLATIONS =======================
+  const TE = {
+    headerSub: "కార్పొరేటర్ ఎన్నికల ప్రచారం",
+    call: "కాల్", wa: "WhatsApp", vol: "వాలంటీర్ చేరండి", issue: "సమస్య నమోదు",
+    promises: "🎯 ప్రధాన వాగ్దానాలు",
+    promisesList: ["✅ 24x7 స్వచ్ఛమైన నీటి సరఫరా", "✅ గుంతలు లేని రోడ్లు", "✅ ఇంటింటికీ చెత్త సేకరణ", "✅ మహిళా భద్రత - సీసీ కెమెరాలు"],
+    total: "మొత్తం ఇళ్లు", covered: "కవర్ అయినవి", follow: "ఫాలోఅప్", issuesLabel: "సమస్యలు",
+    d2d: "🏠 ఇంటి వివరాలు నమోదు", save: "సేవ్ చేయండి", export: "CSV ఎగుమతి",
+    housePlace: "ఇంటి నంబర్ / పేరు", familyPlace: "కుటుంబ పేరు", mobilePlace: "మొబైల్ నంబర్", volPlace: "వాలంటీర్ పేరు",
+    issueForm: "⚠️ ప్రజల సమస్య నమోదు", submit: "సమస్య నమోదు చేయండి",
+    namePlace: "మీ పేరు", mobilePlace2: "మొబైల్", areaPlace: "కాలనీ / వార్డు", descPlace: "సమస్య వివరాలు",
+    volReg: "🤝 వాలంటీర్ రిజిస్ట్రేషన్", join: "వాలంటీర్‌గా చేరండి",
+    fullNamePlace: "పూర్తి పేరు", volMobilePlace: "మొబైల్ నంబర్", volAreaPlace: "ప్రాంతం / బూత్",
+    daily: "📋 డైలీ రిపోర్ట్", report: "రిపోర్ట్ సమర్పించండి",
+    dailyNamePlace: "మీ పేరు", housesPlace: "ఈ రోజు ఎన్ని ఇళ్లు సందర్శించారు?", notesPlace: "ప్రత్యేక విషయాలు / సమస్యలు",
+    booth: "🗳️ బూత్ నిర్వహణ", add: "బూత్ జోడించు", top: "🏆 టాప్ వాలంటీర్లు",
+    boothNumPlace: "బూత్ నంబర్", boothAreaPlace: "బూత్ ప్రాంతం", votersPlace: "మొత్తం ఓటర్లు",
+    navHome: "హోమ్", navD2D: "డోర్ టు డోర్", navIssues: "సమస్యలు", navVol: "వాలంటీర్లు", navBooth: "బూత్/రిపోర్ట్",
+    coverage: "ప్రచార పురోగతి", visitHistory: "సందర్శనల చరిత్ర", status: "స్థితి", volunteer: "వాలంటీర్",
+    noVisits: "ఇంకా సందర్శనలు లేవు", noIssues: "సమస్యలు లేవు", noVols: "వాలంటీర్లు లేరు", noReports: "రిపోర్ట్లు లేవు", noBooths: "బూత్లు జోడించలేదు",
+    housesVisited: "ఇళ్లు సందర్శించారు", boothLabel: "బూత్", votersLabel: "ఓటర్లు", housesUnit: "ఇళ్లు", savedMsg: "సేవ్ చేయబడింది", submittedMsg: "నమోదైంది"
+  };
+
+  const EN = {
+    headerSub: "Corporator Election Campaign",
+    call: "Call", wa: "WhatsApp", vol: "Join Volunteer", issue: "Report Issue",
+    promises: "🎯 Key Promises",
+    promisesList: ["✅ 24x7 Clean Water Supply", "✅ Pothole-free Roads", "✅ Door-to-door Garbage Collection", "✅ Women Safety - CCTV Cameras"],
+    total: "Total Houses", covered: "Covered", follow: "Follow-up", issuesLabel: "Issues",
+    d2d: "🏠 House Visit Entry", save: "Save Visit", export: "Export CSV",
+    housePlace: "House Number / Name", familyPlace: "Family Name", mobilePlace: "Mobile Number", volPlace: "Volunteer Name",
+    issueForm: "⚠️ Public Issue Registration", submit: "Submit Issue",
+    namePlace: "Your Name", mobilePlace2: "Mobile Number", areaPlace: "Colony / Ward", descPlace: "Issue Description",
+    volReg: "🤝 Volunteer Registration", join: "Join as Volunteer",
+    fullNamePlace: "Full Name", volMobilePlace: "Mobile Number", volAreaPlace: "Area / Booth",
+    daily: "📋 Daily Activity Report", report: "Submit Report",
+    dailyNamePlace: "Your Name", housesPlace: "How many houses visited today?", notesPlace: "Special notes / issues collected",
+    booth: "🗳️ Booth Management", add: "Add Booth", top: "🏆 Top Volunteers",
+    boothNumPlace: "Booth Number", boothAreaPlace: "Booth Area", votersPlace: "Total Voters",
+    navHome: "Home", navD2D: "Door to Door", navIssues: "Issues", navVol: "Volunteers", navBooth: "Booth/Report",
+    coverage: "Campaign Progress", visitHistory: "Visit History", status: "Status", volunteer: "Volunteer",
+    noVisits: "No visits yet", noIssues: "No issues reported", noVols: "No volunteers", noReports: "No reports yet", noBooths: "No booths added",
+    housesVisited: "houses visited", boothLabel: "Booth", votersLabel: "Voters", housesUnit: "houses", savedMsg: "Saved", submittedMsg: "Submitted"
+  };
+
+  let currentLang = "en";
+  let currentText = EN;
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    currentText = lang === "te" ? TE : EN;
+    
+    document.getElementById("headerSub").innerText = currentText.headerSub;
+    document.getElementById("callText").innerText = currentText.call;
+    document.getElementById("waText").innerText = currentText.wa;
+    document.getElementById("volBtnText").innerText = currentText.vol;
+    document.getElementById("issueBtnText").innerText = currentText.issue;
+    document.getElementById("promisesTitle").innerHTML = currentText.promises;
+    document.getElementById("totalLabel").innerText = currentText.total;
+    document.getElementById("coveredLabel").innerText = currentText.covered;
+    document.getElementById("followLabel").innerText = currentText.follow;
+    document.getElementById("issuesLabel").innerText = currentText.issuesLabel;
+    
+    document.getElementById("d2dTitle").innerHTML = currentText.d2d;
+    document.getElementById("saveText").innerText = currentText.save;
+    document.getElementById("exportText").innerText = currentText.export;
+    document.getElementById("houseNo").placeholder = currentText.housePlace;
+    document.getElementById("familyName").placeholder = currentText.familyPlace;
+    document.getElementById("mobileD2D").placeholder = currentText.mobilePlace;
+    document.getElementById("volunteerNameD2D").placeholder = currentText.volPlace;
+    
+    document.getElementById("issueFormTitle").innerHTML = currentText.issueForm;
+    document.getElementById("submitIssueText").innerText = currentText.submit;
+    document.getElementById("issuePersonName").placeholder = currentText.namePlace;
+    document.getElementById("issuePersonMobile").placeholder = currentText.mobilePlace2;
+    document.getElementById("issueArea").placeholder = currentText.areaPlace;
+    document.getElementById("issueDesc").placeholder = currentText.descPlace;
+    
+    document.getElementById("volRegTitle").innerHTML = currentText.volReg;
+    document.getElementById("joinVolText").innerText = currentText.join;
+    document.getElementById("volNameReg").placeholder = currentText.fullNamePlace;
+    document.getElementById("volMobileReg").placeholder = currentText.volMobilePlace;
+    document.getElementById("volAreaReg").placeholder = currentText.volAreaPlace;
+    document.getElementById("dailyReportTitle").innerHTML = currentText.daily;
+    document.getElementById("submitReportText").innerText = currentText.report;
+    document.getElementById("dailyVolName").placeholder = currentText.dailyNamePlace;
+    document.getElementById("housesVisitedDaily").placeholder = currentText.housesPlace;
+    document.getElementById("dailyNotes").placeholder = currentText.notesPlace;
+    
+    document.getElementById("boothTitle").innerHTML = currentText.booth;
+    document.getElementById("addBoothText").innerText = currentText.add;
+    document.getElementById("topVolTitle").innerHTML = currentText.top;
+    document.getElementById("boothNum").placeholder = currentText.boothNumPlace;
+    document.getElementById("boothAreaName").placeholder = currentText.boothAreaPlace;
+    document.getElementById("totalVotersBooth").placeholder = currentText.votersPlace;
+    
+    document.getElementById("navHome").innerText = currentText.navHome;
+    document.getElementById("navD2D").innerText = currentText.navD2D;
+    document.getElementById("navIssues").innerText = currentText.navIssues;
+    document.getElementById("navVol").innerText = currentText.navVol;
+    document.getElementById("navBooth").innerText = currentText.navBooth;
+    
+    const promisesUl = document.getElementById("promisesList");
+    promisesUl.innerHTML = currentText.promisesList.map(p => `<li>${p}</li>`).join("");
+    
+    if(lang === "te") {
+      document.getElementById("candidateName").innerText = appData.config.candidateNameTe;
+      document.getElementById("slogan").innerText = appData.config.sloganTe;
+    } else {
+      document.getElementById("candidateName").innerText = appData.config.candidateNameEn;
+      document.getElementById("slogan").innerText = appData.config.sloganEn;
+    }
+    
+    document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+    document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add("active");
+    
+    renderVisits();
+    renderIssues();
+    renderVolunteers();
+    renderDailyReports();
+    renderBooths();
+    renderTopVolunteers();
+    updateStats();
+  }
+
+  function updateStats() {
+
+    let total = 5000;
+
+    let covered = appData.visits.filter(
+        v => v.status === "Visited"
+    ).length;
+
+    let followups = appData.visits.filter(
+        v => (v.status || "").includes("Follow-up")
+    ).length;
+
+    document.getElementById("totalHouses").innerText = total;
+
+    document.getElementById("coveredHouses").innerText = covered;
+
+    document.getElementById("followupCount").innerText = followups;
+
+    document.getElementById("issueCount").innerText =
+        appData.issues.length;
+
+    let percent = total > 0
+        ? Math.min((covered / total) * 100, 100)
+        : 0;
+
+    document.getElementById("coverageFill").style.width =
+        percent + "%";
+
+    document.getElementById("coverageText").innerHTML =
+        `${currentText.coverage}: ${percent.toFixed(1)}% (${covered}/${total})`;
+}
+
+  function renderVisits() { 
+    let cont = document.getElementById("visitsList"); 
+    if(!cont) return;
+    if(appData.visits.length === 0) { cont.innerHTML = `<div class="card">${currentText.noVisits}</div>`; return; }
+    cont.innerHTML = `<h3>📋 ${currentText.visitHistory}</h3>` + appData.visits.slice().reverse().map(v => `<div class="card"><b>${v.houseNo}</b> - ${v.familyName}<br>${currentText.status}: ${v.status === 'Visited' ? '✅ Visited' : v.status === 'Follow-up' ? '🔄 Follow-up' : '⏳ Pending'}<br>${currentText.volunteer}: ${v.volunteer}</div>`).join("");
+  }
+  function renderIssues() { 
+    let cont = document.getElementById("issuesList"); 
+    if(!cont) return;
+    if(appData.issues.length === 0) { cont.innerHTML = `<div class="card">${currentText.noIssues}</div>`; return; }
+    cont.innerHTML = `<h3>⚠️ ${currentText.issuesLabel}</h3>` + appData.issues.slice().reverse().map(i => `<div class="card"><b>${i.name}</b> (${i.area})<br>${i.category}: ${i.desc}</div>`).join("");
+  }
+  function renderVolunteers() { 
+    let cont = document.getElementById("volunteersList"); 
+    if(!cont) return;
+    if(appData.volunteers.length === 0) { cont.innerHTML = `<div class="card">${currentText.noVols}</div>`; return; }
+    cont.innerHTML = `<h3>🤝 ${currentText.volReg}</h3>` + appData.volunteers.slice().reverse().map(v => `<div class="card"><b>${v.name}</b><br>📞 ${v.mobile} | 📍 ${v.area}</div>`).join("");
+  }
+  function renderDailyReports() { 
+    let cont = document.getElementById("dailyReportsList"); 
+    if(!cont) return;
+    if(appData.dailyReports.length === 0) { cont.innerHTML = `<div class="card">${currentText.noReports}</div>`; return; }
+    cont.innerHTML = `<h3>📋 ${currentText.daily}</h3>` + appData.dailyReports.slice().reverse().map(r => `<div class="card"><b>${r.volunteer}</b> 🏠 ${r.housesVisited} ${currentText.housesVisited}<br>📝 ${r.notes||''}</div>`).join("");
+  }
+  function renderBooths() { 
+    let cont = document.getElementById("boothsList"); 
+    if(!cont) return;
+    if(appData.booths.length === 0) { cont.innerHTML = `<div class="card">${currentText.noBooths}</div>`; return; }
+    cont.innerHTML = `<h3>🗳️ ${currentText.booth}</h3>` + appData.booths.map(b => `<div class="card"><b>${currentText.boothLabel} ${b.number}</b> - ${b.area}<br>📊 ${currentText.votersLabel}: ${b.voters}</div>`).join("");
+  }
+  function renderTopVolunteers() { 
+    let cont = document.getElementById("topVolunteers"); 
+    if(!cont) return;
+    let reportCounts = {};
+    appData.dailyReports.forEach(r => { reportCounts[r.volunteer] = (reportCounts[r.volunteer]||0) + (parseInt(r.housesVisited)||0); });
+    let sorted = Object.entries(reportCounts).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    if(sorted.length === 0) { cont.innerHTML = `<p>${currentText.noReports}</p>`; return; }
+    cont.innerHTML = sorted.map(([n,c]) => `<p>🏆 ${n} : ${c} ${currentText.housesUnit}</p>`).join("");
+  }
+
+  function loadData() {
+
+    try {
+
+        const saved =
+            localStorage.getItem("electionAppV4");
+
+        if(saved){
+    const savedData = JSON.parse(saved);
+
+    // Keep new config from code
+    savedData.config = appData.config;
+
+    appData = savedData;
+}
+
+    } catch(error){
+
+        console.log(error);
+
+        localStorage.removeItem("electionAppV4");
+    }
+
+    applyConfig();
+    renderAll();
+}
+
+  // Event Listeners
+  document.getElementById("saveVisitBtn")?.addEventListener("click",()=>{ 
+    let houseNo = document.getElementById("houseNo").value; 
+    if(!houseNo){ alert("Please enter house number"); return; } 
+    appData.visits.push({houseNo, familyName:document.getElementById("familyName").value, mobile:document.getElementById("mobileD2D").value, status:document.getElementById("visitStatus").value, volunteer:document.getElementById("volunteerNameD2D").value, date:new Date()}); 
+    saveData(); 
+    document.getElementById("houseNo").value=""; document.getElementById("familyName").value=""; document.getElementById("mobileD2D").value=""; document.getElementById("volunteerNameD2D").value=""; 
+    alert(currentText.savedMsg); 
+  });
+  document.getElementById("saveIssueBtn")?.addEventListener("click",()=>{ 
+    let name = document.getElementById("issuePersonName").value; 
+    if(!name){ alert("Please enter your name"); return; } 
+    appData.issues.push({name, mobile:document.getElementById("issuePersonMobile").value, area:document.getElementById("issueArea").value, category:document.getElementById("issueCategory").value, desc:document.getElementById("issueDesc").value}); 
+    saveData(); 
+    document.getElementById("issuePersonName").value=""; document.getElementById("issuePersonMobile").value=""; document.getElementById("issueArea").value=""; document.getElementById("issueDesc").value=""; 
+    alert(currentText.submittedMsg); 
+  });
+  document.getElementById("addVolunteerRegBtn")?.addEventListener("click",()=>{ 
+    let name = document.getElementById("volNameReg").value, mobile = document.getElementById("volMobileReg").value; 
+    if(!name || !mobile){ alert("Please fill volunteer details"); return; } 
+    appData.volunteers.push({name, mobile, area:document.getElementById("volAreaReg").value}); 
+    saveData(); 
+    document.getElementById("volNameReg").value=""; document.getElementById("volMobileReg").value=""; document.getElementById("volAreaReg").value=""; 
+    alert(currentText.join); 
+  });
+  document.getElementById("submitDailyReportBtn")?.addEventListener("click",()=>{ 
+    let vol = document.getElementById("dailyVolName").value, houses = document.getElementById("housesVisitedDaily").value; 
+    if(!vol || !houses){ alert("Please fill report details"); return; } 
+    appData.dailyReports.push({volunteer:vol, housesVisited:houses, notes:document.getElementById("dailyNotes").value}); 
+    saveData(); 
+    document.getElementById("dailyVolName").value=""; document.getElementById("housesVisitedDaily").value=""; document.getElementById("dailyNotes").value=""; 
+    alert(currentText.report); 
+  });
+  document.getElementById("addBoothBtn")?.addEventListener("click",()=>{ 
+    let num = document.getElementById("boothNum").value, area = document.getElementById("boothAreaName").value; 
+    if(!num || !area){ alert("Please fill booth details"); return; } 
+    appData.booths.push({number:num, area:area, voters:document.getElementById("totalVotersBooth").value}); 
+    saveData(); 
+    document.getElementById("boothNum").value=""; document.getElementById("boothAreaName").value=""; document.getElementById("totalVotersBooth").value=""; 
+    alert(currentText.add); 
+  });
+  document.getElementById("exportVisitsBtn")?.addEventListener("click",()=>{ 
+    let csv = "House No,Family,Mobile,Status,Volunteer\n"; 
+    appData.visits.forEach(v=>{ csv+=`"${v.houseNo}","${v.familyName}","${v.mobile}","${v.status}","${v.volunteer}"\n`;}); 
+    let a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="campaign_data.csv";  document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+  });
+
+  function goToPage(pageId){
+
+    document.querySelectorAll(".page")
+    .forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage =
+        document.getElementById(pageId);
+
+    if(selectedPage){
+        selectedPage.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-item")
+    .forEach(nav => {
+        nav.classList.remove("active");
+    });
+
+    const activeNav =
+        document.querySelector(
+            `.nav-item[data-page="${pageId}"]`
+        );
+
+    if(activeNav){
+        activeNav.classList.add("active");
+    }
+}
+  document.querySelectorAll(".nav-item").forEach(nav=>{ nav.addEventListener("click",()=>{ let page=nav.getAttribute("data-page"); if(page) goToPage(page); }); });
+  document.querySelectorAll(".lang-btn").forEach(btn=>{ btn.addEventListener("click",()=>{ setLanguage(btn.getAttribute("data-lang")); }); });
+  
+  window.goToPage = goToPage;
+  function saveData(){
+
+    localStorage.setItem(
+        "electionAppV4",
+        JSON.stringify(appData)
+    );
+
+    renderVisits();
+    renderIssues();
+    renderVolunteers();
+    renderDailyReports();
+    renderBooths();
+    renderTopVolunteers();
+    updateStats();
+}
+
+function renderAll(){
+
+    renderVisits();
+    renderIssues();
+    renderVolunteers();
+    renderDailyReports();
+    renderBooths();
+    renderTopVolunteers();
+    updateStats();
+}
+
+function applyConfig(){
+
+    document.getElementById("candidatePhoto").src =
+        appData.config.photo;
+
+    document.getElementById("waLink").href =
+        `https://wa.me/${appData.config.whatsapp.replace("+","")}`;
+
+    document.getElementById("whatsappFloatBtn").href =
+        `https://wa.me/${appData.config.whatsapp.replace("+","")}`;
+}
+  loadData();
+  setLanguage("en");
+</script>
+</body>
+</html>
